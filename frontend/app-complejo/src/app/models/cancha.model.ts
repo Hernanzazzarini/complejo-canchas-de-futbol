@@ -6,6 +6,8 @@ export interface Cancha {
   precioPorHora: number;
   activa: boolean;
   propietarioId: number;
+  /** Público: quien reserva puede llamar al dueño. Null si no cargó uno. */
+  telefonoPropietario: string | null;
 }
 
 /**

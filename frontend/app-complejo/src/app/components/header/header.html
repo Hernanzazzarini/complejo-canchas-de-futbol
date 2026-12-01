@@ -1,28 +1,44 @@
 <header class="header">
-    <div class="logo">
+    <a class="logo" routerLink="/" (click)="cerrarMenu()">
       <span class="logo-icon">⚽</span>
       <span class="logo-text">COMPLEJO<span>FÚTBOL</span></span>
-    </div>
+    </a>
 
-    <nav class="nav-menu">
-      <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
-      <a routerLink="/canchas" routerLinkActive="activo">Canchas</a>
-      <a href="#">Torneos</a>
+    <!-- Sólo se ve en pantallas chicas: abre y cierra el menú desplegable. -->
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuAbierto()"
+      aria-controls="menu-principal"
+      [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="alternarMenu()"
+    >
+      <span class="barra"></span>
+      <span class="barra"></span>
+      <span class="barra"></span>
+    </button>
 
-      <a href="#">Contacto</a>
-    </nav>
+    <!-- En escritorio este contenedor no existe para el layout (display: contents);
+         en el celular es el panel desplegable. Tocar cualquier enlace lo cierra. -->
+    <div id="menu-principal" class="menu" [class.abierto]="menuAbierto()" (click)="cerrarMenu()">
+      <nav class="nav-menu">
+        <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+        <a routerLink="/canchas" routerLinkActive="activo">Canchas</a>
+        <a href="#">Torneos</a>
+      </nav>
 
-    <div class="actions">
-      @if (usuario(); as u) {
-        @if (esGestor()) {
-          <a class="btn-link" routerLink="/panel">Panel</a>
+      <div class="actions">
+        @if (usuario(); as u) {
+          @if (esGestor()) {
+            <a class="btn-link" routerLink="/panel">Panel</a>
+          }
+          <a class="btn-link" routerLink="/mis-reservas">Mis reservas</a>
+          <a class="saludo" routerLink="/perfil">Hola, {{ u.nombre }}</a>
+          <button class="btn-salir" (click)="salir()">Salir</button>
+        } @else {
+          <a class="btn-link" routerLink="/login">Ingresar</a>
+          <button class="btn-primary" routerLink="/registro">Registro</button>
         }
-        <a class="btn-link" routerLink="/mis-reservas">Mis reservas</a>
-        <a class="saludo" routerLink="/perfil">Hola, {{ u.nombre }}</a>
-        <button class="btn-salir" (click)="salir()">Salir</button>
-      } @else {
-        <a class="btn-link" routerLink="/login">Ingresar</a>
-        <button class="btn-primary" routerLink="/registro">Registro</button>
-      }
+      </div>
     </div>
   </header>

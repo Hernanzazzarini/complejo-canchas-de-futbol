@@ -26,6 +26,12 @@
             <small>/ hora</small>
           </p>
 
+          @if (cancha.telefonoPropietario) {
+            <p class="telefono">
+              📞 <a [href]="'tel:' + cancha.telefonoPropietario">{{ cancha.telefonoPropietario }}</a>
+            </p>
+          }
+
           <a class="btn-main" [routerLink]="['/reservar', cancha.id]">Reservar</a>
         </article>
       }

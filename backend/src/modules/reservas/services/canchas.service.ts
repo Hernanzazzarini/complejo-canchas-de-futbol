@@ -216,6 +216,7 @@ export class CanchasService {
       precioPorHora: Number(cancha.precioPorHora),
       activa: cancha.activa,
       propietarioId: cancha.propietario?.id,
+      telefonoPropietario: cancha.propietario?.telefono ?? null,
     };
   }
 }

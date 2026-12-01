@@ -1,4 +1,6 @@
 .header {
+    position: relative;
+    z-index: 100;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -17,6 +19,8 @@
     font-size: 1.25rem;
     font-weight: 800;
     letter-spacing: 0.5px;
+    color: inherit;
+    text-decoration: none;
     cursor: pointer;
   }
   
@@ -110,4 +114,107 @@
   .btn-salir:hover {
     border-color: #2ecc71;
     color: #2ecc71;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  /* En escritorio el contenedor del menú no participa del layout: el nav y las
+     acciones siguen siendo hijos directos del flex del header, como antes. */
+  .menu {
+    display: contents;
+  }
+
+  /* Botón hamburguesa: oculto en escritorio. */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 0 9px;
+    background: transparent;
+    border: 1px solid #444444;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .menu-toggle .barra {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  /* Las tres barras se convierten en una X cuando el menú está abierto. */
+  .menu-toggle[aria-expanded='true'] .barra:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .barra:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded='true'] .barra:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  @media (max-width: 900px) {
+    .header {
+      padding: 0.85rem 1rem;
+    }
+
+    .menu-toggle {
+      display: flex;
+    }
+
+    /* El panel desplegable, debajo del header y a todo el ancho. */
+    .menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding: 1.25rem 1rem 1.5rem;
+      background-color: #1a1a1a;
+      border-top: 1px solid #2a2a2a;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .menu.abierto {
+      display: flex;
+    }
+
+    .nav-menu,
+    .actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .nav-menu a,
+    .actions .btn-link,
+    .actions .saludo {
+      padding: 0.75rem 0.25rem;
+      border-bottom: 1px solid #2a2a2a;
+      font-size: 1.05rem;
+    }
+
+    .actions .btn-primary,
+    .actions .btn-salir {
+      margin-top: 1rem;
+      padding: 0.8rem 1.2rem;
+      font-size: 1rem;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .logo {
+      font-size: 1.05rem;
+    }
   }

@@ -2,6 +2,11 @@
   <header class="encabezado">
     <h2>{{ disponibilidad()?.cancha ?? 'RESERVAR TURNO' }}</h2>
     <p class="fecha-larga">{{ tituloFecha() }}</p>
+    @if (disponibilidad()?.telefonoPropietario; as telefono) {
+      <p class="telefono">
+        Consultas al dueño: 📞 <a [href]="'tel:' + telefono">{{ telefono }}</a>
+      </p>
+    }
 
     <div class="selector-fecha">
       <label for="fecha">FECHA</label>
