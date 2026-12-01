@@ -16,6 +16,7 @@ export interface Turno {
 export interface Disponibilidad {
   canchaId: number;
   cancha: string;
+  telefonoPropietario: string | null;
   fecha: string;
   turnos: Turno[];
 }

@@ -249,6 +249,7 @@ export class ReservasService {
     return {
       canchaId: cancha.id,
       cancha: cancha.nombre,
+      telefonoPropietario: cancha.propietario?.telefono ?? null,
       fecha: query.fecha,
       turnos,
     };

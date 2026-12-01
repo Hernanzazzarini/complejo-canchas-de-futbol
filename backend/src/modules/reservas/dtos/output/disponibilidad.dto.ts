@@ -21,6 +21,14 @@ export class DisponibilidadDto {
   @ApiProperty({ example: 'Cancha 1' })
   cancha: string;
 
+  @ApiProperty({
+    example: '3511234567',
+    nullable: true,
+    type: String,
+    description: 'Teléfono del dueño de la cancha, para consultas',
+  })
+  telefonoPropietario: string | null;
+
   @ApiProperty({ example: '2026-09-25' })
   fecha: string;
 

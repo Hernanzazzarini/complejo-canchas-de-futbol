@@ -23,6 +23,18 @@
   text-transform: capitalize;
 }
 
+.telefono {
+  margin: -1rem 0 1.5rem;
+  color: #aaaaaa;
+  font-size: 0.95rem;
+}
+
+.telefono a {
+  color: #2ecc71;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .selector-fecha {
   display: flex;
   align-items: center;

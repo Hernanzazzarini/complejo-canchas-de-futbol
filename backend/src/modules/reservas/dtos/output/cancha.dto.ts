@@ -18,4 +18,13 @@ export class CanchaDto {
 
   @ApiProperty({ example: 3, description: 'Usuario dueño del complejo' })
   propietarioId: number;
+
+  @ApiProperty({
+    example: '3511234567',
+    nullable: true,
+    type: String,
+    description:
+      'Teléfono del dueño, público para que quien reserva pueda contactarlo',
+  })
+  telefonoPropietario: string | null;
 }

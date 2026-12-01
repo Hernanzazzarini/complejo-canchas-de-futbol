@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
@@ -16,6 +16,17 @@ export class Header {
   /** Signals del service: el header se redibuja solo al entrar o salir. */
   readonly usuario = this.auth.usuario;
   readonly esGestor = this.auth.esGestor;
+
+  /** Menú desplegable de pantallas chicas. En escritorio no se usa. */
+  readonly menuAbierto = signal(false);
+
+  alternarMenu(): void {
+    this.menuAbierto.update((abierto) => !abierto);
+  }
+
+  cerrarMenu(): void {
+    this.menuAbierto.set(false);
+  }
 
   salir(): void {
     this.auth.cerrarSesion();

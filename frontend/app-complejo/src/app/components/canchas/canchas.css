@@ -89,6 +89,21 @@
   color: #aaaaaa;
 }
 
+.telefono {
+  margin: 0;
+  color: #aaaaaa;
+  font-size: 0.95rem;
+}
+
+.telefono a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.telefono a:hover {
+  color: #2ecc71;
+}
+
 .btn-main {
   margin-top: auto;
   background-color: #2ecc71;
