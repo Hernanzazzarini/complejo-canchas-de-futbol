@@ -38,7 +38,8 @@ export default function PantallaInicio() {
 
   // Al abrir la pantalla
   useEffect(() => {
-    if (usuario) cargarCanchas().finally(() => setCargando(false));
+    if (usuario?.rol === "CLIENTE")
+      cargarCanchas().finally(() => setCargando(false));
   }, [usuario]);
 
   // Al deslizar la lista hacia abajo
@@ -50,6 +51,9 @@ export default function PantallaInicio() {
 
   // Sin sesión, a la pantalla de login
   if (!usuario) return <Redirect href="/login" />;
+
+  // El dueño del complejo y el admin no reservan: van a su agenda
+  if (usuario.rol !== "CLIENTE") return <Redirect href="/agenda" />;
 
   // Al tocar una cancha: abre la pantalla de reservar con su id y nombre
   const elegirCancha = (cancha: Cancha) => {
@@ -64,14 +68,22 @@ export default function PantallaInicio() {
       {/* Encabezado */}
       <View style={estilos.encabezado}>
         <View>
-          <Text style={estilos.saludo}>¡Hola, {usuario.nombre.split(" ")[0]}!</Text>
+          <Text style={estilos.saludo}>
+            ¡Hola, {usuario.nombre.split(" ")[0]}!
+          </Text>
           <Text style={estilos.subtitulo}>Elegí una cancha para reservar</Text>
         </View>
         <View style={estilos.acciones}>
-          <Pressable style={estilos.botonHeader} onPress={() => router.push("/mis-reservas")}>
+          <Pressable
+            style={estilos.botonHeader}
+            onPress={() => router.push("/mis-reservas")}
+          >
             <Text style={estilos.textoHeader}>📅 Mis reservas</Text>
           </Pressable>
-          <Pressable style={estilos.botonPerfil} onPress={() => router.push("/perfil")}>
+          <Pressable
+            style={estilos.botonPerfil}
+            onPress={() => router.push("/perfil")}
+          >
             <Text style={estilos.iconoPerfil}>👤</Text>
           </Pressable>
         </View>
@@ -79,15 +91,25 @@ export default function PantallaInicio() {
 
       {/* Contenido */}
       {cargando ? (
-        <ActivityIndicator size="large" color="#2e7d32" style={estilos.centro} />
+        <ActivityIndicator
+          size="large"
+          color="#2e7d32"
+          style={estilos.centro}
+        />
       ) : (
         <FlatList
           data={canchas}
           keyExtractor={(cancha) => String(cancha.id)}
-          renderItem={({ item }) => <TarjetaCancha cancha={item} alTocar={elegirCancha} />}
+          renderItem={({ item }) => (
+            <TarjetaCancha cancha={item} alTocar={elegirCancha} />
+          )}
           contentContainerStyle={estilos.lista}
           refreshControl={
-            <RefreshControl refreshing={refrescando} onRefresh={refrescar} colors={["#2e7d32"]} />
+            <RefreshControl
+              refreshing={refrescando}
+              onRefresh={refrescar}
+              colors={["#2e7d32"]}
+            />
           }
           ListEmptyComponent={
             <Text style={estilos.vacio}>
@@ -113,7 +135,12 @@ const estilos = StyleSheet.create({
   saludo: { fontSize: 22, fontWeight: "700", color: "#fff" },
   subtitulo: { fontSize: 14, color: "#e8f5e9", marginTop: 2 },
   acciones: { flexDirection: "row", alignItems: "center", gap: 10 },
-  botonHeader: { backgroundColor: "rgba(255,255,255,0.2)", paddingHorizontal: 10, paddingVertical: 6, borderRadius: 16 },
+  botonHeader: {
+    backgroundColor: "rgba(255,255,255,0.2)",
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 16,
+  },
   textoHeader: { color: "#fff", fontSize: 14, fontWeight: "600" },
   botonPerfil: {
     width: 38,

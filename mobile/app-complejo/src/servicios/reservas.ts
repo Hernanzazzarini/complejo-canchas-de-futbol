@@ -32,3 +32,11 @@ export async function listarMisReservas(): Promise<Reserva[]> {
     const res = await cliente.patch<Reserva>(`/reservas/${id}/cancelar`);
     return res.data;
   }
+
+// GET /reservas?fecha=2026-12-03 — agenda del día (solo PROPIETARIO y ADMIN).
+// El backend filtra solo: el dueño recibe las reservas de SUS canchas,
+// el admin las de todos los complejos. Cada reserva trae el cliente.
+export async function listarAgenda(fecha: string): Promise<Reserva[]> {
+  const res = await cliente.get<Reserva[]>("/reservas", { params: { fecha } });
+  return res.data;
+}
