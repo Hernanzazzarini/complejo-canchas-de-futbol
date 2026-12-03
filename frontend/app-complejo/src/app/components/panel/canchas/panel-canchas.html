@@ -179,22 +179,25 @@
               Editar
             </button>
 
-            @if (cancha.activa) {
-              <button
-                class="btn-peligro"
-                [disabled]="ocupada() === cancha.id"
-                (click)="darDeBaja(cancha)"
-              >
-                {{ ocupada() === cancha.id ? 'Dando de baja…' : 'Dar de baja' }}
-              </button>
-            } @else {
-              <button
-                class="btn-main"
-                [disabled]="ocupada() === cancha.id"
-                (click)="reactivar(cancha)"
-              >
-                {{ ocupada() === cancha.id ? 'Reactivando…' : 'Reactivar' }}
-              </button>
+            <!-- Dar de baja / reactivar: sólo el ADMIN (el backend también lo exige) -->
+            @if (esAdmin()) {
+              @if (cancha.activa) {
+                <button
+                  class="btn-peligro"
+                  [disabled]="ocupada() === cancha.id"
+                  (click)="darDeBaja(cancha)"
+                >
+                  {{ ocupada() === cancha.id ? 'Dando de baja…' : 'Dar de baja' }}
+                </button>
+              } @else {
+                <button
+                  class="btn-main"
+                  [disabled]="ocupada() === cancha.id"
+                  (click)="reactivar(cancha)"
+                >
+                  {{ ocupada() === cancha.id ? 'Reactivando…' : 'Reactivar' }}
+                </button>
+              }
             }
           </div>
         }

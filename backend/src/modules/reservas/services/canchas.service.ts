@@ -95,6 +95,11 @@ export class CanchasService {
       propietarioId = await this.resolverPropietario(dto.propietarioId, actor);
     }
 
+    // Dar de baja o reactivar es decisión del ADMIN, también por PATCH.
+    if (dto.activa !== undefined && dto.activa !== cancha.activa) {
+      CanchasService.exigirAdminParaBaja(actor);
+    }
+
     const nombre = dto.nombre ?? cancha.nombre;
 
     // El nombre se valida contra el dueño que va a quedar, no contra el actual.
@@ -116,6 +121,8 @@ export class CanchasService {
    * borra la fila, se marca como inactiva y deja de aceptar turnos.
    */
   async desactivar(id: number, actor: JwtPayload): Promise<CanchaDto> {
+    // El controller ya exige ADMIN; se repite acá por si cambia el decorador.
+    CanchasService.exigirAdminParaBaja(actor);
     const cancha = await this.buscarPropiaOFallar(id, actor);
     cancha.activa = false;
     return CanchasService.toDto(await this.canchaRepository.save(cancha));
@@ -204,6 +211,15 @@ export class CanchasService {
 
     if (existente && existente.id !== ignorarId) {
       throw new ConflictException('Ya tenés una cancha con ese nombre');
+    }
+  }
+
+  /** Sólo el ADMIN de la plataforma da de baja o reactiva canchas. */
+  private static exigirAdminParaBaja(actor: JwtPayload): void {
+    if (actor.rol !== RolUsuario.ADMIN) {
+      throw new ForbiddenException(
+        'Sólo el administrador puede dar de baja o reactivar una cancha',
+      );
     }
   }
 

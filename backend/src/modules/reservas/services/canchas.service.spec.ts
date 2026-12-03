@@ -115,9 +115,9 @@ describe('CanchasService', () => {
 
   describe('alcance por dueño', () => {
     it('busca la cancha acotada al propietario', async () => {
-      await expect(service.desactivar(1, DUENIO_AJENO)).rejects.toBeInstanceOf(
-        NotFoundException,
-      );
+      await expect(
+        service.actualizar(1, { precioPorHora: 20000 }, DUENIO_AJENO),
+      ).rejects.toBeInstanceOf(NotFoundException);
 
       expect(canchas.findOne).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -158,6 +158,49 @@ describe('CanchasService', () => {
       );
 
       expect(cancha.propietarioId).toBe(DUENIO_AJENO.sub);
+    });
+
+    it('no deja que un propietario dé de baja su cancha', async () => {
+      canchas.findOne.mockResolvedValue({ ...canchaDeDuenio });
+
+      await expect(service.desactivar(1, DUENIO)).rejects.toBeInstanceOf(
+        ForbiddenException,
+      );
+      expect(canchas.save).not.toHaveBeenCalled();
+    });
+
+    it('no deja que un propietario dé de baja su cancha por PATCH', async () => {
+      canchas.findOne.mockResolvedValue({ ...canchaDeDuenio });
+
+      await expect(
+        service.actualizar(1, { activa: false }, DUENIO),
+      ).rejects.toBeInstanceOf(ForbiddenException);
+      expect(canchas.save).not.toHaveBeenCalled();
+    });
+
+    it('no deja que un propietario reactive una cancha dada de baja', async () => {
+      canchas.findOne.mockResolvedValue({ ...canchaDeDuenio, activa: false });
+
+      await expect(
+        service.actualizar(1, { activa: true }, DUENIO),
+      ).rejects.toBeInstanceOf(ForbiddenException);
+    });
+
+    it('deja que el propietario edite el precio de su cancha', async () => {
+      canchas.findOne.mockResolvedValue({ ...canchaDeDuenio });
+
+      const cancha = await service.actualizar(1, { precioPorHora: 20000 }, DUENIO);
+
+      expect(cancha.precioPorHora).toBe(20000);
+      expect(cancha.activa).toBe(true);
+    });
+
+    it('deja al ADMIN dar de baja y reactivar', async () => {
+      canchas.findOne.mockResolvedValue({ ...canchaDeDuenio });
+      expect((await service.desactivar(1, ADMIN)).activa).toBe(false);
+
+      canchas.findOne.mockResolvedValue({ ...canchaDeDuenio, activa: false });
+      expect((await service.actualizar(1, { activa: true }, ADMIN)).activa).toBe(true);
     });
 
     it('lista sólo las canchas del propietario', async () => {

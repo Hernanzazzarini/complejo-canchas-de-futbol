@@ -103,7 +103,7 @@ Three roles, and the hierarchy only exists in the services — `RolesGuard` just
 | `PROPIETARIO` | Administers the canchas they were *given* — edit, deactivate, and see/move/cancel the reservations on them. Cannot create a cancha. |
 | `ADMIN` | The whole platform, and can do everything the other two can. Creates propietarios, **is the only one who creates canchas** (always with a `propietarioId`), and can reassign a cancha's owner. |
 
-`POST /canchas` is `@Roles(ADMIN)` and `CrearCanchaDto.propietarioId` is **required** — an alta always names a dueño. `CanchasService.resolverPropietario` enforces the same thing at the service level (a non-ADMIN gets a 403), so the rule survives a controller-decorator slip. `PATCH`/`DELETE /canchas/:id` stay open to the PROPIETARIO, scoped to their own rows.
+`POST /canchas` is `@Roles(ADMIN)` and `CrearCanchaDto.propietarioId` is **required** — an alta always names a dueño. `CanchasService.resolverPropietario` enforces the same thing at the service level (a non-ADMIN gets a 403), so the rule survives a controller-decorator slip. `PATCH /canchas/:id` stays open to the PROPIETARIO, scoped to their own rows, **except changing `activa`**: dar de baja (`DELETE /canchas/:id`, `@Roles(ADMIN)`) and reactivar (`PATCH` with `activa`) are ADMIN-only, enforced again in `CanchasService.exigirAdminParaBaja`.
 
 Rules to preserve when touching these services:
 

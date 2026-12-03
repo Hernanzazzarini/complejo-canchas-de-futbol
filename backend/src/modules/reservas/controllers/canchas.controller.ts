@@ -119,11 +119,13 @@ export class CanchasController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(RolUsuario.ADMIN, RolUsuario.PROPIETARIO)
+  @Roles(RolUsuario.ADMIN)
   @ApiBearerAuth()
   @ApiOperation({
-    summary: 'Dar de baja una cancha propia (PROPIETARIO/ADMIN)',
-    description: 'Baja lógica: la marca inactiva, conserva el historial.',
+    summary: 'Dar de baja una cancha (sólo ADMIN)',
+    description:
+      'Baja lógica: la marca inactiva, conserva el historial. El PROPIETARIO ' +
+      'no puede dar de baja ni reactivar sus canchas: eso lo decide el ADMIN.',
   })
   @ApiResponse({ status: 200, type: CanchaDto })
   @ApiResponse({ status: 404, description: 'No existe o es de otro dueño' })
